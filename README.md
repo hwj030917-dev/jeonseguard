@@ -7,6 +7,7 @@ JeonseGuard is an on-device AI that screens a Korean *jeonse* (전세) lease bef
 Built for **[AI for Humanity](https://ai-for-humanity.devpost.com/)** (Global Innovation League, 2026) — **AI for Social Good** track. Solo entry: Wonjun Hwang (황원준), Gyeongsang National University.
 
 - **Live app:** https://hwj030917-dev.github.io/jeonseguard/
+- **Devpost submission:** https://devpost.com/software/jeonseguard-read-the-building-s-debt-first
 - **Repository:** https://github.com/hwj030917-dev/jeonseguard
 - **Thumbnail:** [`docs/thumbnail.png`](docs/thumbnail.png) · **Architecture:** [`docs/architecture.png`](docs/architecture.png)
 - **Model card:** [`docs/model-card.md`](docs/model-card.md)

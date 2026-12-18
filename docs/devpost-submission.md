@@ -1,5 +1,14 @@
 # Devpost submission — JeonseGuard
 
+> **Submitted — 2026-12-18 23:09 KST.** Devpost showed "Project submitted!" and the public page is live at
+> https://devpost.com/software/jeonseguard-read-the-building-s-debt-first (editable until 2026-12-27 17:00 KST).
+> 
+> - Live app: https://hwj030917-dev.github.io/jeonseguard/ (GitHub Pages, HTTP 200)
+> - Repository: https://github.com/hwj030917-dev/jeonseguard (public, `main`, commits `8c51165` → `a97c418`)
+> - Gallery: 9 images uploaded (01-hero … 08-mobile-hero, architecture); thumbnail uploaded from `docs/thumbnail.png`
+> - Built with (as shown on Devpost): css, github, housing, html, javascript, machine-learning, natural-language-processing, numpy, on-device-ai, playwright, privacy, python, social-good, static-site
+> - Try it out: live app + GitHub Repo; contribution note: "Solo entry — concept, Korean clause corpus, model, code, design, docs and tests."
+
 **Hackathon:** AI for Humanity (Global Innovation League) — https://ai-for-humanity.devpost.com/
 **Deadline:** 2026-12-27 17:00 KST (2026-12-27 00:00 PST)
 **Track:** AI for Social Good
