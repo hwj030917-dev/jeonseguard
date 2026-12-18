@@ -128,7 +128,7 @@ Three synthetic demo cases load in one click: a safe new low-rise (score 12), a 
 
 | # | File | What it shows |
 |---|---|---|
-| thumbnail | `docs/thumbnail.png` | 1200×630 title card |
+| thumbnail | `docs/thumbnail.png` | 1200×800 (3:2) title card |
 | 1 | `docs/01-hero.png` | Hero, problem stats, three one-click cases |
 | 2 | `docs/02-registry-risky.png` | Registry paste + extracted ownership, mortgages, senior sum |
 | 3 | `docs/03-clauses-risky.png` | AI clause cards: risk type, highlighted evidence words, why / fix / basis |

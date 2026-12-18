@@ -1,26 +1,27 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><style>
   * { box-sizing: border-box; margin: 0; }
-  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  html, body { width: 1200px; height: 800px; overflow: hidden; }
   body {
     font-family: "Noto Sans CJK KR", sans-serif; color: #f4efe4;
     background:
       radial-gradient(700px 340px at 88% 8%, rgba(192,57,43,.34), transparent 65%),
       repeating-linear-gradient(to bottom, rgba(244,239,228,.05) 0, rgba(244,239,228,.05) 1px, transparent 1px, transparent 34px),
       linear-gradient(150deg, #0b1422 0%, #13213a 60%, #1b2e4b 100%);
-    padding: 46px 54px; display: flex; flex-direction: column;
+    padding: 62px 60px 58px; display: flex; flex-direction: column;
   }
   .top { display: flex; align-items: center; gap: 12px; }
   .mark { width: 42px; height: 42px; }
   .brand { font-family: "Noto Serif CJK KR", Georgia, serif; font-size: 30px; font-weight: 700; }
   .eyebrow { margin-left: auto; font-size: 14px; letter-spacing: .2em; color: #d8b36a; font-weight: 700; }
-  h1 { font-size: 58px; line-height: 1.16; letter-spacing: -.02em; margin-top: 30px; font-weight: 800; }
+  h1 { font-size: 64px; line-height: 1.16; letter-spacing: -.02em; margin-top: 48px; font-weight: 800; }
   h1 em { font-style: normal; color: #f0c275; }
-  .sub { font-size: 19px; color: #b9c3d6; margin-top: 14px; line-height: 1.55; }
-  .chips { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
-  .chip { font-size: 15px; font-weight: 700; padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(244,239,228,.25); background: rgba(244,239,228,.07); }
+  .sub b { color: #f4efe4; font-weight: 700; }
+  .sub { font-size: 21px; color: #b9c3d6; margin-top: 20px; line-height: 1.6; }
+  .chips { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .chip { font-size: 16px; font-weight: 700; padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(244,239,228,.25); background: rgba(244,239,228,.07); }
   .chip.red { background: rgba(192,57,43,.35); border-color: rgba(226,120,108,.6); }
-  .card { position: absolute; right: 52px; top: 178px; width: 300px; background: #fffdf7; color: #1d1c19; border-radius: 18px; padding: 20px 22px; transform: rotate(2.2deg); box-shadow: 0 30px 60px -20px rgba(0,0,0,.55); }
+  .card { position: absolute; right: 56px; top: 236px; width: 328px; background: #fffdf7; color: #1d1c19; border-radius: 18px; padding: 20px 22px; transform: rotate(2.2deg); box-shadow: 0 30px 60px -20px rgba(0,0,0,.55); }
   .card .lbl { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #6c6557; }
   .card .band { font-size: 34px; font-weight: 800; color: #c0392b; margin-top: 2px; }
   .card .score { font-family: "Noto Serif CJK KR", Georgia, serif; font-size: 54px; font-weight: 700; color: #c0392b; line-height: 1.05; }
@@ -29,7 +30,10 @@
   .rows b { font-family: "Noto Sans Mono CJK KR", monospace; }
   .rows .k { color: #6c6557; }
   .stamp { position: absolute; right: 20px; top: 18px; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: #c0392b; border: 2px solid #c0392b; border-radius: 7px; padding: 3px 8px; transform: rotate(-6deg); }
-  .left { max-width: 690px; display: flex; flex-direction: column; height: 100%; }
+  .left { max-width: 720px; display: flex; flex-direction: column; height: 100%; }
+  .flow { margin-top: auto; display: flex; align-items: center; gap: 13px; font-size: 19px; font-weight: 700; color: #ece6d8; }
+  .flow b { font-family: "Noto Sans Mono CJK KR", monospace; font-size: 13px; color: #d8b36a; margin-right: 5px; }
+  .flow .arr { color: #8fa0ba; font-weight: 400; }
 </style></head><body>
   <div class="left">
     <div class="top">
@@ -39,6 +43,12 @@
     </div>
     <h1>계약서에 서명하기 전에,<br><em>이 집의 빚</em>부터 읽습니다.</h1>
     <p class="sub">등기부등본 · 계약 조건 · 특약사항을 읽고, 내 보증금이 얼마나 지켜지는지<br>숫자로 보여줍니다. 온디바이스 AI — 설치도, 서버 전송도 없이.</p>
+    <div class="flow">
+      <span><b>01</b>등기부 읽기</span><span class="arr">→</span>
+      <span><b>02</b>조건 계산</span><span class="arr">→</span>
+      <span><b>03</b>AI 특약 점검</span><span class="arr">→</span>
+      <span><b>04</b>위험 리포트</span>
+    </div>
     <div class="chips">
       <span class="chip">등기부 파싱</span>
       <span class="chip">AI 특약 분류</span>

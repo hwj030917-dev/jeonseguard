@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 with sync_playwright() as pw:
     b = pw.chromium.launch()
-    pg = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
+    pg = b.new_page(viewport={"width": 1200, "height": 800}, device_scale_factor=1)
     pg.goto("file://" + os.path.join(ROOT, "tools", "thumbnail.html"))
     pg.wait_for_timeout(500)
     out = os.path.join(ROOT, "docs", "thumbnail.png")
