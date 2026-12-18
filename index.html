@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JeonseGuard — 전세 계약 전, 집의 빚부터 읽는 안전 점검</title>
+  <meta name="description" content="JeonseGuard reads a Korean property registry certificate and lease clauses on-device with AI, and shows how much of a jeonse deposit is actually protected.">
+  <meta name="theme-color" content="#101a2b">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101a2b'/%3E%3Cpath d='M32 10 50 18v14c0 12-8 19-18 22-10-3-18-10-18-22V18z' fill='none' stroke='%23f4efe4' stroke-width='4'/%3E%3Cpath d='M24 32l6 6 10-12' fill='none' stroke='%23c8372d' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="JeonseGuard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 3 27 8v8c0 7-4.6 11.4-11 13-6.4-1.6-11-6-11-13V8z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10.5 16.5l3.6 3.6 7-8" fill="none" stroke="#d9473b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>JeonseGuard</strong>
+          <small data-i18n="brand.tag"></small>
+        </span>
+      </a>
+      <nav class="steps" aria-label="Steps">
+        <a href="#step-registry" data-i18n="nav.s1"></a>
+        <a href="#step-deal" data-i18n="nav.s2"></a>
+        <a href="#step-clauses" data-i18n="nav.s3"></a>
+        <a href="#step-report" data-i18n="nav.s4"></a>
+      </nav>
+      <div class="top-actions">
+        <span class="privacy-pill" data-i18n="privacy.pill" data-i18n-title="privacy.tip"></span>
+        <button id="lang-btn" class="ghost-btn" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+        <h1 id="hero-h1"></h1>
+        <p class="lede" data-i18n="hero.lede"></p>
+        <div class="hero-actions">
+          <button class="btn primary" id="btn-hero-sample" type="button" data-i18n="hero.cta_sample"></button>
+          <button class="btn ghost-light" id="btn-hero-blank" type="button" data-i18n="hero.cta_blank"></button>
+        </div>
+        <ul class="hero-stats">
+          <li><strong data-i18n="hero.stat1n"></strong><span data-i18n="hero.stat1l"></span></li>
+          <li><strong data-i18n="hero.stat2n"></strong><span data-i18n="hero.stat2l"></span></li>
+          <li><strong data-i18n="hero.stat3n"></strong><span data-i18n="hero.stat3l"></span></li>
+        </ul>
+      </div>
+      <aside class="hero-cases" aria-labelledby="cases-title">
+        <h2 id="cases-title" data-i18n="hero.cases"></h2>
+        <div id="case-list"></div>
+      </aside>
+    </section>
+
+  <main id="main">
+
+    <!-- ============================== STEP 1 ============================== -->
+    <section class="step" id="step-registry" data-step="registry">
+      <header class="step-head">
+        <span class="step-no" aria-hidden="true">01</span>
+        <div>
+          <h2 data-i18n="s1.title"></h2>
+          <p data-i18n="s1.sub"></p>
+        </div>
+      </header>
+      <div class="grid-2">
+        <div class="panel">
+          <label class="field-label" for="registry-input" data-i18n="reg.label"></label>
+          <textarea id="registry-input" class="mono-area" rows="15" spellcheck="false" autocomplete="off" data-i18n-placeholder="reg.placeholder"></textarea>
+          <div class="btn-row">
+            <button class="btn small" id="btn-registry-sample" type="button" data-i18n="reg.btn_sample"></button>
+            <button class="btn small ghost" id="btn-registry-clear" type="button" data-i18n="reg.btn_clear"></button>
+          </div>
+          <p class="hint" data-i18n="reg.hint"></p>
+        </div>
+        <div class="panel panel-result" id="registry-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============================== STEP 2 ============================== -->
+    <section class="step" id="step-deal" data-step="deal">
+      <header class="step-head">
+        <span class="step-no" aria-hidden="true">02</span>
+        <div>
+          <h2 data-i18n="s2.title"></h2>
+          <p data-i18n="s2.sub"></p>
+        </div>
+      </header>
+      <div class="panel">
+        <div class="deal-grid">
+          <div class="field">
+            <label for="deal-market" data-i18n="deal.market"></label>
+            <input id="deal-market" type="text" inputmode="numeric" autocomplete="off" aria-describedby="deal-market-prev">
+            <small class="money-preview" id="deal-market-prev"></small>
+          </div>
+          <div class="field">
+            <label for="deal-deposit" data-i18n="deal.deposit"></label>
+            <input id="deal-deposit" type="text" inputmode="numeric" autocomplete="off" aria-describedby="deal-deposit-prev">
+            <small class="money-preview" id="deal-deposit-prev"></small>
+          </div>
+          <div class="field">
+            <label for="deal-prior" data-i18n="deal.priorDeposits"></label>
+            <input id="deal-prior" type="text" inputmode="numeric" autocomplete="off" aria-describedby="deal-prior-prev">
+            <small class="money-preview" id="deal-prior-prev"></small>
+          </div>
+          <div class="field">
+            <label for="deal-region" data-i18n="deal.region"></label>
+            <select id="deal-region">
+              <option value="seoul" data-i18n="deal.region.seoul"></option>
+              <option value="capitalOver" data-i18n="deal.region.capitalOver"></option>
+              <option value="metro" data-i18n="deal.region.metro"></option>
+              <option value="other" data-i18n="deal.region.other"></option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="deal-type" data-i18n="deal.housingType"></label>
+            <select id="deal-type">
+              <option value="apartment" data-i18n="deal.type.apartment"></option>
+              <option value="officetel" data-i18n="deal.type.officetel"></option>
+              <option value="dasedae" data-i18n="deal.type.dasedae"></option>
+              <option value="yeonrip" data-i18n="deal.type.yeonrip"></option>
+              <option value="dagagu" data-i18n="deal.type.dagagu"></option>
+              <option value="dandok" data-i18n="deal.type.dandok"></option>
+              <option value="dajung" data-i18n="deal.type.dajung"></option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="deal-age" data-i18n="deal.age"></label>
+            <input id="deal-age" type="number" min="0" max="100" step="1" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="deal-tax" data-i18n="deal.tax"></label>
+            <select id="deal-tax">
+              <option value="unknown" data-i18n="deal.tax.unknown"></option>
+              <option value="no" data-i18n="deal.tax.no"></option>
+              <option value="yes" data-i18n="deal.tax.yes"></option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="deal-violation" data-i18n="deal.violation"></label>
+            <select id="deal-violation">
+              <option value="unknown" data-i18n="deal.violation.unknown"></option>
+              <option value="no" data-i18n="deal.violation.no"></option>
+              <option value="yes" data-i18n="deal.violation.yes"></option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="deal-stage" data-i18n="deal.stage"></label>
+            <select id="deal-stage">
+              <option value="before" data-i18n="deal.stage.before"></option>
+              <option value="contract" data-i18n="deal.stage.contract"></option>
+              <option value="moved" data-i18n="deal.stage.moved"></option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="deal-term" data-i18n="deal.termYears"></label>
+            <input id="deal-term" type="number" min="0.5" max="10" step="0.5" inputmode="decimal" value="2">
+          </div>
+        </div>
+        <p class="hint" data-i18n="deal.amount_hint"></p>
+        <p class="hint" data-i18n="deal.prior_hint"></p>
+        <div class="rule"><span data-i18n="deal.region_note"></span></div>
+        <div class="chip-row" id="deal-chips" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============================== STEP 3 ============================== -->
+    <section class="step" id="step-clauses" data-step="clauses">
+      <header class="step-head">
+        <span class="step-no" aria-hidden="true">03</span>
+        <div>
+          <h2 data-i18n="s3.title"></h2>
+          <p data-i18n="s3.sub"></p>
+        </div>
+      </header>
+      <div class="panel">
+        <label class="field-label" for="clause-input" data-i18n="cl.label"></label>
+        <textarea id="clause-input" class="mono-area" rows="8" spellcheck="false" autocomplete="off" data-i18n-placeholder="cl.placeholder"></textarea>
+        <div class="btn-row">
+          <button class="btn small" id="btn-clause-sample" type="button" data-i18n="cl.btn_sample"></button>
+          <button class="btn small ghost" id="btn-clause-clear" type="button" data-i18n="cl.btn_clear"></button>
+        </div>
+        <p class="hint" data-i18n="cl.hint"></p>
+      </div>
+      <div id="clause-result" aria-live="polite"></div>
+      <p class="model-note" data-i18n="cl.modelnote"></p>
+    </section>
+
+    <!-- ============================== STEP 4 ============================== -->
+    <section class="step" id="step-report" data-step="report">
+      <header class="step-head">
+        <span class="step-no" aria-hidden="true">04</span>
+        <div>
+          <h2 data-i18n="s4.title"></h2>
+          <p data-i18n="s4.sub"></p>
+        </div>
+      </header>
+      <div id="report-root" aria-live="polite"></div>
+    </section>
+
+    <section class="step sources-step" id="sources">
+      <h2 class="sr-only" data-i18n="rep.sources_title"></h2>
+      <div class="panel">
+        <h3 data-i18n="rep.sources_title"></h3>
+        <ul class="source-list" id="sources-list"></ul>
+        <p class="footer-note" id="footer-note"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="src/model-weights.js"></script>
+  <script src="src/i18n.js"></script>
+  <script src="src/model.js"></script>
+  <script src="src/registry.js"></script>
+  <script src="src/data.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

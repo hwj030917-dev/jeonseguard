@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: "Noto Sans CJK KR", sans-serif; color: #f4efe4;
+    background:
+      radial-gradient(700px 340px at 88% 8%, rgba(192,57,43,.34), transparent 65%),
+      repeating-linear-gradient(to bottom, rgba(244,239,228,.05) 0, rgba(244,239,228,.05) 1px, transparent 1px, transparent 34px),
+      linear-gradient(150deg, #0b1422 0%, #13213a 60%, #1b2e4b 100%);
+    padding: 46px 54px; display: flex; flex-direction: column;
+  }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 42px; height: 42px; }
+  .brand { font-family: "Noto Serif CJK KR", Georgia, serif; font-size: 30px; font-weight: 700; }
+  .eyebrow { margin-left: auto; font-size: 14px; letter-spacing: .2em; color: #d8b36a; font-weight: 700; }
+  h1 { font-size: 58px; line-height: 1.16; letter-spacing: -.02em; margin-top: 30px; font-weight: 800; }
+  h1 em { font-style: normal; color: #f0c275; }
+  .sub { font-size: 19px; color: #b9c3d6; margin-top: 14px; line-height: 1.55; }
+  .chips { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip { font-size: 15px; font-weight: 700; padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(244,239,228,.25); background: rgba(244,239,228,.07); }
+  .chip.red { background: rgba(192,57,43,.35); border-color: rgba(226,120,108,.6); }
+  .card { position: absolute; right: 52px; top: 178px; width: 300px; background: #fffdf7; color: #1d1c19; border-radius: 18px; padding: 20px 22px; transform: rotate(2.2deg); box-shadow: 0 30px 60px -20px rgba(0,0,0,.55); }
+  .card .lbl { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #6c6557; }
+  .card .band { font-size: 34px; font-weight: 800; color: #c0392b; margin-top: 2px; }
+  .card .score { font-family: "Noto Serif CJK KR", Georgia, serif; font-size: 54px; font-weight: 700; color: #c0392b; line-height: 1.05; }
+  .card .score small { font-family: "Noto Sans CJK KR", sans-serif; font-size: 14px; color: #6c6557; font-weight: 500; }
+  .rows { margin-top: 12px; display: grid; grid-template-columns: 1fr auto; gap: 5px 8px; font-size: 13px; }
+  .rows b { font-family: "Noto Sans Mono CJK KR", monospace; }
+  .rows .k { color: #6c6557; }
+  .stamp { position: absolute; right: 20px; top: 18px; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: #c0392b; border: 2px solid #c0392b; border-radius: 7px; padding: 3px 8px; transform: rotate(-6deg); }
+  .left { max-width: 690px; display: flex; flex-direction: column; height: 100%; }
+</style></head><body>
+  <div class="left">
+    <div class="top">
+      <svg class="mark" viewBox="0 0 32 32"><path d="M16 3 27 8v8c0 7-4.6 11.4-11 13-6.4-1.6-11-6-11-13V8z" fill="none" stroke="#f4efe4" stroke-width="2.2"/><path d="M10.5 16.5l3.6 3.6 7-8" fill="none" stroke="#e0564a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand">JeonseGuard</span>
+      <span class="eyebrow">AI FOR HUMANITY · AI FOR SOCIAL GOOD</span>
+    </div>
+    <h1>계약서에 서명하기 전에,<br><em>이 집의 빚</em>부터 읽습니다.</h1>
+    <p class="sub">등기부등본 · 계약 조건 · 특약사항을 읽고, 내 보증금이 얼마나 지켜지는지<br>숫자로 보여줍니다. 온디바이스 AI — 설치도, 서버 전송도 없이.</p>
+    <div class="chips">
+      <span class="chip">등기부 파싱</span>
+      <span class="chip">AI 특약 분류</span>
+      <span class="chip">HUG 자가진단</span>
+      <span class="chip">회수 스트레스 테스트</span>
+      <span class="chip red">42,511건 전세사기 피해 (’26.12)</span>
+    </div>
+  </div>
+  <div class="card">
+    <span class="stamp">2026.12.18</span>
+    <div class="lbl">종합 위험도</div>
+    <div class="score">99<small> / 100</small></div>
+    <div class="band">매우 위험</div>
+    <div class="rows">
+      <span class="k">전세가율</span><b>80.8%</b>
+      <span class="k">선순위채권 비율</span><b>80.8%</b>
+      <span class="k">총부채 비율</span><b>161.5%</b>
+      <span class="k">HUG 반환보증</span><b>가입 어려움</b>
+    </div>
+  </div>
+</body></html>

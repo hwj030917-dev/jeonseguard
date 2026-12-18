@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2b3d59"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c0392b"/></marker></defs>
+<rect width="1200" height="700" fill="#f1ecdf"/>
+<text x="40" y="44" font-family="'Noto Serif CJK KR', Georgia, serif" font-size="26" font-weight="800" fill="#101a2b" text-anchor="start" letter-spacing="0">JeonseGuard — system architecture</text>
+<text x="40" y="66" font-family="'Noto Sans CJK KR', sans-serif" font-size="13.5" font-weight="400" fill="#6c6557" text-anchor="start" letter-spacing="0">Everything below happens inside one browser tab: no server, no API key, no request after page load.</text>
+<rect x="880" y="20" width="286" height="40" rx="999" fill="#101a2b" stroke="#101a2b" stroke-width="1.5"/>
+<text x="1023" y="45" font-family="'Noto Sans CJK KR', sans-serif" font-size="13" font-weight="700" fill="#cfe8d9" text-anchor="middle" letter-spacing="0">● 100% on-device · 0 network calls</text>
+<rect x="30" y="88" width="1140" height="416" rx="18" fill="#fffdf7" stroke="#c9bda3" stroke-width="2"/>
+<text x="50" y="112" font-family="'Noto Sans CJK KR', sans-serif" font-size="12" font-weight="800" fill="#6c6557" text-anchor="start" letter-spacing="1.2">BROWSER TAB — static site on GitHub Pages (index.html + style.css + src/*.js)</text>
+<rect x="50" y="126" width="356" height="66" rx="12" fill="#f3f8fd" stroke="#b8cee0" stroke-width="1.5"/>
+<text x="66" y="152" font-family="'Noto Sans CJK KR', sans-serif" font-size="15" font-weight="800" fill="#1c3f5e" text-anchor="start" letter-spacing="0">① Registry text</text>
+<text x="66" y="174" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#4a5a6e" text-anchor="start" letter-spacing="0">등기사항전부증명서 (표제부 · 갑구 · 을구)</text>
+<rect x="432" y="126" width="356" height="66" rx="12" fill="#f3f8fd" stroke="#b8cee0" stroke-width="1.5"/>
+<text x="448" y="152" font-family="'Noto Sans CJK KR', sans-serif" font-size="15" font-weight="800" fill="#1c3f5e" text-anchor="start" letter-spacing="0">② Deal numbers</text>
+<text x="448" y="174" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#4a5a6e" text-anchor="start" letter-spacing="0">시세 · 보증금 · 지역 · 주택 유형 · 단계</text>
+<rect x="814" y="126" width="356" height="66" rx="12" fill="#f3f8fd" stroke="#b8cee0" stroke-width="1.5"/>
+<text x="830" y="152" font-family="'Noto Sans CJK KR', sans-serif" font-size="15" font-weight="800" fill="#1c3f5e" text-anchor="start" letter-spacing="0">③ Special clauses</text>
+<text x="830" y="174" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#4a5a6e" text-anchor="start" letter-spacing="0">계약서 특약사항 문장들</text>
+<line x1="228" y1="192" x2="228" y2="216" stroke="#2b3d59" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="610" y1="192" x2="610" y2="216" stroke="#2b3d59" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="992" y1="192" x2="992" y2="216" stroke="#2b3d59" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="50" y="222" width="356" height="214" rx="14" fill="#fffdf7" stroke="#2b3d59" stroke-width="2"/>
+<rect x="50" y="222" width="356" height="46" rx="14" fill="#2b3d59"/>
+<rect x="50" y="254" width="356" height="14" fill="#2b3d59"/>
+<text x="66" y="247" font-family="'Noto Sans CJK KR', sans-serif" font-size="16" font-weight="800" fill="#fffdf7" text-anchor="start" letter-spacing="0">Registry reader</text>
+<text x="66" y="265" font-family="'Noto Sans CJK KR', sans-serif" font-size="10.5" font-weight="600" fill="#e9e2d2" text-anchor="start" letter-spacing="0.6">deterministic information extraction</text>
+<text x="68" y="296" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#2a2a26" text-anchor="start" letter-spacing="0">• split 표제부 / 갑구 / 을구 (tolerant to copy-paste)</text>
+<text x="68" y="323" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#2a2a26" text-anchor="start" letter-spacing="0">• ownership timeline · transfers · recent-transfer flag</text>
+<text x="68" y="350" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#2a2a26" text-anchor="start" letter-spacing="0">• mortgages, 전세권, 임차권등기, seizure, trust</text>
+<text x="68" y="377" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#2a2a26" text-anchor="start" letter-spacing="0">• Korean amount parser: 금일억팔천만원 → 180,000,000</text>
+<text x="68" y="404" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#2a2a26" text-anchor="start" letter-spacing="0">• every value keeps its source line as evidence</text>
+<line x1="228" y1="436" x2="228" y2="456" stroke="#2b3d59" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="432" y="222" width="356" height="214" rx="14" fill="#fffdf7" stroke="#96251b" stroke-width="2"/>
+<rect x="432" y="222" width="356" height="46" rx="14" fill="#96251b"/>
+<rect x="432" y="254" width="356" height="14" fill="#96251b"/>
+<text x="448" y="247" font-family="'Noto Sans CJK KR', sans-serif" font-size="16" font-weight="800" fill="#fffdf7" text-anchor="start" letter-spacing="0">Clause classifier</text>
+<text x="448" y="265" font-family="'Noto Sans CJK KR', sans-serif" font-size="10.5" font-weight="600" fill="#e9e2d2" text-anchor="start" letter-spacing="0.6">LEARNED AI · multinomial logistic regression</text>
+<text x="450" y="296" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#2a2a26" text-anchor="start" letter-spacing="0">• 4,096-bucket FNV-1a hashing, word unigrams + char 2-grams</text>
+<text x="450" y="323" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#2a2a26" text-anchor="start" letter-spacing="0">• 11 classes: safe + 10 risk types (R1–R10)</text>
+<text x="450" y="350" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#2a2a26" text-anchor="start" letter-spacing="0">• class-balanced Adam · L2 λ = 1e-3 · weights baked in JS</text>
+<text x="450" y="377" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#2a2a26" text-anchor="start" letter-spacing="0">• 5-fold grouped CV: risky/safe F1 0.82, macro-F1 0.66</text>
+<text x="450" y="404" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#2a2a26" text-anchor="start" letter-spacing="0">• 28 unseen probes: 24/28 exact · token-level evidence</text>
+<line x1="610" y1="436" x2="610" y2="456" stroke="#2b3d59" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="814" y="222" width="356" height="214" rx="14" fill="#fffdf7" stroke="#1e6a50" stroke-width="2"/>
+<rect x="814" y="222" width="356" height="46" rx="14" fill="#1e6a50"/>
+<rect x="814" y="254" width="356" height="14" fill="#1e6a50"/>
+<text x="830" y="247" font-family="'Noto Sans CJK KR', sans-serif" font-size="16" font-weight="800" fill="#fffdf7" text-anchor="start" letter-spacing="0">Risk engine</text>
+<text x="830" y="265" font-family="'Noto Sans CJK KR', sans-serif" font-size="10.5" font-weight="600" fill="#e9e2d2" text-anchor="start" letter-spacing="0.6">transparent additive log-odds model</text>
+<text x="832" y="296" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#2a2a26" text-anchor="start" letter-spacing="0">• 13 evidence features → logit → 0–99 score + band</text>
+<text x="832" y="323" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#2a2a26" text-anchor="start" letter-spacing="0">• HUG 반환보증 checklist (9 items, 2025-07 criteria)</text>
+<text x="832" y="350" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#2a2a26" text-anchor="start" letter-spacing="0">• small-tenant priority repayment (지역별 최우선변제)</text>
+<text x="832" y="377" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#2a2a26" text-anchor="start" letter-spacing="0">• forced-sale stress test: 0, −10, −20, −30, −40%</text>
+<text x="832" y="404" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="400" fill="#2a2a26" text-anchor="start" letter-spacing="0">• each factor's log-odds contribution shown as a bar</text>
+<line x1="992" y1="436" x2="992" y2="456" stroke="#2b3d59" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="50" y="462" width="1100" height="34" rx="10" fill="#101a2b" stroke="#101a2b" stroke-width="1.5"/>
+<text x="70" y="484" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="700" fill="#f4efe4" text-anchor="start" letter-spacing="0">Risk score 0–99</text>
+<text x="178" y="484" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="700" fill="#d8b36a" text-anchor="start" letter-spacing="0">·</text>
+<text x="224" y="484" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="700" fill="#f4efe4" text-anchor="start" letter-spacing="0">KPI ratios</text>
+<text x="298" y="484" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="700" fill="#d8b36a" text-anchor="start" letter-spacing="0">·</text>
+<text x="344" y="484" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="700" fill="#f4efe4" text-anchor="start" letter-spacing="0">HUG verdict</text>
+<text x="430" y="484" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="700" fill="#d8b36a" text-anchor="start" letter-spacing="0">·</text>
+<text x="476" y="484" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="700" fill="#f4efe4" text-anchor="start" letter-spacing="0">Factor bars</text>
+<text x="550" y="484" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="700" fill="#d8b36a" text-anchor="start" letter-spacing="0">·</text>
+<text x="596" y="484" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="700" fill="#f4efe4" text-anchor="start" letter-spacing="0">Clause cards + fixes</text>
+<text x="724" y="484" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="700" fill="#d8b36a" text-anchor="start" letter-spacing="0">·</text>
+<text x="770" y="484" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="700" fill="#f4efe4" text-anchor="start" letter-spacing="0">Stress table</text>
+<text x="844" y="484" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="700" fill="#d8b36a" text-anchor="start" letter-spacing="0">·</text>
+<text x="890" y="484" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="700" fill="#f4efe4" text-anchor="start" letter-spacing="0">Action checklist</text>
+<text x="998" y="484" font-family="'Noto Sans CJK KR', sans-serif" font-size="12.5" font-weight="700" fill="#d8b36a" text-anchor="start" letter-spacing="0">·</text>
+<rect x="30" y="528" width="1140" height="146" rx="18" fill="#fbf8f1" stroke="#c9bda3" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="52" y="556" font-family="'Noto Sans CJK KR', sans-serif" font-size="12" font-weight="800" fill="#6c6557" text-anchor="start" letter-spacing="1.2">OFFLINE TRAINING PIPELINE — reproducible from the repository (tools/)</text>
+<text x="52" y="584" font-family="'Noto Sans Mono CJK KR', monospace" font-size="13.5" font-weight="800" fill="#101a2b" text-anchor="start" letter-spacing="0">tools/corpus_build.py</text>
+<text x="52" y="604" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="400" fill="#5a5447" text-anchor="start" letter-spacing="0">1,373 Korean clauses written for</text>
+<text x="52" y="621" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="400" fill="#5a5447" text-anchor="start" letter-spacing="0">this project · 268 template families</text>
+<text x="52" y="638" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="400" fill="#5a5447" text-anchor="start" letter-spacing="0">10 risk types + 96 safe groups</text>
+<text x="52" y="655" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="400" fill="#5a5447" text-anchor="start" letter-spacing="0">synonym variants stay in-group</text>
+<text x="318" y="584" font-family="'Noto Sans Mono CJK KR', monospace" font-size="13.5" font-weight="800" fill="#101a2b" text-anchor="start" letter-spacing="0">tools/train.py</text>
+<text x="318" y="604" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="400" fill="#5a5447" text-anchor="start" letter-spacing="0">grouped 5-fold CV (no template</text>
+<text x="318" y="621" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="400" fill="#5a5447" text-anchor="start" letter-spacing="0">straddles train/test)</text>
+<text x="318" y="638" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="400" fill="#5a5447" text-anchor="start" letter-spacing="0">Adam, full batch, 700 iters</text>
+<text x="318" y="655" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="400" fill="#5a5447" text-anchor="start" letter-spacing="0">grid over hashing buckets &amp; L2</text>
+<text x="584" y="584" font-family="'Noto Sans Mono CJK KR', monospace" font-size="13.5" font-weight="800" fill="#101a2b" text-anchor="start" letter-spacing="0">src/model-weights.js</text>
+<text x="584" y="604" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="400" fill="#5a5447" text-anchor="start" letter-spacing="0">289 KB weight table exported</text>
+<text x="584" y="621" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="400" fill="#5a5447" text-anchor="start" letter-spacing="0">as plain JavaScript</text>
+<text x="584" y="638" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="400" fill="#5a5447" text-anchor="start" letter-spacing="0">inference = one dot product</text>
+<text x="584" y="655" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="400" fill="#5a5447" text-anchor="start" letter-spacing="0">per class, in the browser</text>
+<text x="850" y="584" font-family="'Noto Sans Mono CJK KR', monospace" font-size="13.5" font-weight="800" fill="#101a2b" text-anchor="start" letter-spacing="0">tools/check.py</text>
+<text x="850" y="604" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="400" fill="#5a5447" text-anchor="start" letter-spacing="0">Playwright smoke test walks all</text>
+<text x="850" y="621" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="400" fill="#5a5447" text-anchor="start" letter-spacing="0">3 cases + EN toggle</text>
+<text x="850" y="638" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="400" fill="#5a5447" text-anchor="start" letter-spacing="0">fails on console errors, NaN,</text>
+<text x="850" y="655" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="400" fill="#5a5447" text-anchor="start" letter-spacing="0">external requests, overflow</text>
+<line x1="286" y1="596" x2="312" y2="596" stroke="#c0392b" stroke-width="2.2" marker-end="url(#ar2)"/>
+<line x1="552" y1="596" x2="578" y2="596" stroke="#c0392b" stroke-width="2.2" marker-end="url(#ar2)"/>
+<line x1="818" y1="596" x2="844" y2="596" stroke="#c0392b" stroke-width="2.2" marker-end="url(#ar2)"/>
+<path d="M 610 528 L 610 506 L 610 484" stroke="none"/>
+<path d="M 610 528 L 610 500 L 610 440" fill="none" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ar2)"/>
+<text x="622" y="520" font-family="'Noto Sans CJK KR', sans-serif" font-size="11.5" font-weight="700" fill="#96251b" text-anchor="start" letter-spacing="0">weights baked into the page (no model download)</text>
+</svg>
